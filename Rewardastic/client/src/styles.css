@@ -1,0 +1,225 @@
+:root {
+  --bg: #0a1224;
+  --card: #102040;
+  --accent: #1e3a8a;
+  --secondary: #3b82f6;
+  --chart: #60a5fa;
+  --danger: #dc2626;
+  --text: #e5e7eb;
+}
+@import url("https://fonts.googleapis.com/css2?family=Pacifico&display=swap");
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-size: 16.5px;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+}
+.container {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 20px;
+  padding-top: calc(20px + env(safe-area-inset-top));
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.title {
+  font-family: "Pacifico", cursive;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--text);
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 12px rgba(59, 130, 246, 0.35);
+}
+.badge {
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin: 14px 0;
+}
+.input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 16px;
+}
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  font-size: 16px;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn.primary {
+  background: var(--secondary);
+  color: #fff;
+}
+.btn.secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text);
+}
+.btn.danger {
+  background: var(--danger);
+  color: #fff;
+}
+.child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+.child > div:first-child {
+  flex: 1;
+  min-width: 0;
+  word-wrap: break-word; /* allow long words to wrap */
+  overflow-wrap: break-word; /* modern equivalent */
+  white-space: normal; /* force multiline wrapping */
+  max-width: 70%; /* limit text width so buttons stay visible */
+}
+
+.child:last-child {
+  border-bottom: 0;
+}
+.name {
+  font-weight: 800;
+  font-size: 17px;
+}
+.small {
+  font-size: 15px;
+  opacity: 0.85;
+}
+.footer-space {
+  height: 32px;
+}
+.nav {
+  position: fixed;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+.navbar {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  backdrop-filter: blur(8px);
+}
+.navbar button {
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.navbar button.active {
+  background: var(--secondary);
+  color: #fff;
+}
+
+p {
+  text-align: justify;
+}
+.pin-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+}
+
+.pin-modal {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 16px 18px;
+  max-width: 340px;
+  width: 90%;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.pin-key {
+  padding: 8px 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.pin-key:active {
+  transform: scale(0.97);
+}
+
+/* Shake animation when PIN is wrong */
+@keyframes pinShake {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.pin-shake {
+  animation: pinShake 0.35s ease;
+}
